@@ -6,15 +6,32 @@
     <title>Document</title>
 </head>
 <body>
-    <p>Car, Bus,Bike</p>
-    <button onclick="document.getElementById('myImage').src='Car.jpeg'">Car</button>
+    <p>Car, Bus, Bike</p>
 
-<button onclick="document.getElementById('myImage').src='Bus.jpeg'">Bus</button>
+    <button onclick="selectVehicle('Car.jpeg', 'button cick.wav')">Car</button>
+    <button onclick="selectVehicle('Bus.jpeg', 'button cick.wav')">Bus</button>
 
-<img id="myImage" src="Bike.jpeg" style="width:100px">
+    <img id="myImage" src="Bike.jpeg" style="width:100px">
 
-<button onclick="document.getElementById('myImage').src='Bike.jpeg'">Bike</button>
+    <button onclick="selectVehicle('Bike.jpeg', 'button cick.wav')">Bike</button>
 
+    <script>
+        let currentSound = null;
 
+        function selectVehicle(imageFile, soundFile) {
+            // 1. Change the image
+            document.getElementById('myImage').src = imageFile;
+
+            // 2. Stop the previous sound if one is already playing
+            if (currentSound) {
+                currentSound.pause();
+                currentSound.currentTime = 0;
+            }
+
+            // 3. Play the new sound
+            currentSound = new Audio(soundFile);
+            currentSound.play();
+        }
+    </script>
 </body>
 </html>
